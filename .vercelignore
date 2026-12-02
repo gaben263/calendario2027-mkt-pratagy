@@ -1,0 +1,10 @@
+# Só o site vai para o Vercel. Dados brutos e materiais internos ficam fora da URL pública.
+*.xlsx
+*.pdf
+scripts/
+testes-screenshots/
+logos/
+cores/
+fonts/
+LEIA-ME.md
+.gitignore
