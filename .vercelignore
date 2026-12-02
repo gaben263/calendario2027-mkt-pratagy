@@ -8,3 +8,5 @@ cores/
 fonts/
 LEIA-ME.md
 .gitignore
+.env*
+.vercel/
