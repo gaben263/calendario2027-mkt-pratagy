@@ -17,7 +17,7 @@ Para compartilhar com o time, copie a pasta inteira (`index.html`, `css`, `js`, 
 - **Comercial**: orçado e registrado por mês, leitura executiva, mercados emissores e voos da base 2026.
 - **Camadas e mercados**: liga e desliga cada tipo de data e filtra por estado (AL, PE, BA, SE, PB, RN, CE, SP, RJ, MG, DF).
 - **Exportar agenda**: baixa um `.ics` com as datas filtradas, para importar no Google Agenda ou no Outlook.
-- **Modo escuro**: botão de lua/sol ao lado da busca. Na primeira visita segue o tema do sistema; depois lembra a escolha de cada pessoa.
+- **Modo escuro**: botão de lua/sol ao lado da busca. O site abre no modo escuro; quem trocar para o claro tem a escolha lembrada naquele navegador.
 - **Atalhos**: setas movem entre dias na grade, PageUp e PageDown trocam o mês, Esc fecha painéis.
 
 Prazos marcados como feitos e anotações ficam salvos **no navegador de cada pessoa**. Eles não são compartilhados entre o time.

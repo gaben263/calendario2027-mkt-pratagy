@@ -627,15 +627,11 @@
     themeMeta.content = dark ? "#08182B" : "#004F9F";
     if (save) { try { localStorage.setItem("pratagy-cal-tema", t); } catch { /* sem armazenamento */ } }
   };
-  applyTheme(document.documentElement.dataset.theme || "light", false);
+  applyTheme(document.documentElement.dataset.theme || "dark", false);
   themeBtn.addEventListener("click", () => {
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     applyTheme(next, true);
     toast(next === "dark" ? "Modo escuro ativado" : "Modo claro ativado");
-  });
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
-    let saved = null; try { saved = localStorage.getItem("pratagy-cal-tema"); } catch { /* */ }
-    if (!saved) applyTheme(e.matches ? "dark" : "light", false);
   });
 
   // ------------------------------------------------------------------ eventos de UI

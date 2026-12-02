@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Calendário de marketing 2027 | Pratagy</title>
   <meta name="description" content="Calendário interativo de marketing 2027 do Pratagy Beach Resort e Acqua Park: feriados por mercado emissor, prazos de campanha, plano de ação e ocupação por mês.">
-  <meta name="theme-color" content="#004F9F">
+  <meta name="theme-color" content="#08182B">
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="assets/logo-azul.png">
   <script>
     (function () {
       var t = null;
       try { t = localStorage.getItem("pratagy-cal-tema"); } catch (e) {}
-      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      if (t !== "light") t = "dark";
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <link rel="stylesheet" href="css/fonts.css?v=15">
-  <link rel="stylesheet" href="css/app.css?v=15">
+  <link rel="stylesheet" href="css/fonts.css?v=16">
+  <link rel="stylesheet" href="css/app.css?v=16">
 </head>
 <body>
   <a class="skip" href="#main">Ir para o calendário</a>
@@ -158,7 +158,7 @@
     <p>Fontes: <span data-bind="planilha"></span> e Calendário de Marketing Hoteleiro 2027 (Reprotel). Prazos marcados como feitos e anotações ficam salvos neste navegador.</p>
   </footer>
 
-  <script src="data/dados.js?v=15"></script>
-  <script src="js/app.js?v=15"></script>
+  <script src="data/dados.js?v=16"></script>
+  <script src="js/app.js?v=16"></script>
 </body>
 </html>
