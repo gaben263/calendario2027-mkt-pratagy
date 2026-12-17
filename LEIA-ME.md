@@ -18,9 +18,11 @@ Para compartilhar com o time, copie a pasta inteira (`index.html`, `css`, `js`, 
 - **Camadas e mercados**: liga e desliga cada tipo de data e filtra por estado (AL, PE, BA, SE, PB, RN, CE, SP, RJ, MG, DF).
 - **Exportar agenda**: baixa um `.ics` com as datas filtradas, para importar no Google Agenda ou no Outlook.
 - **Modo escuro**: botão de lua/sol ao lado da busca. O site abre no modo escuro; quem trocar para o claro tem a escolha lembrada naquele navegador.
+- **Editar**: o botão de lápis no topo liga o modo de edição. Os textos sublinhados (foco do mês, fique de olho, plano de ação, leitura executiva, malha aérea, mercados) passam a ser editáveis: clique, altere e saia do campo para salvar. Esc desfaz o que foi digitado. Na lateral do mês aparecem os números (ocupação, UHs, diária, orçado, registrado), e a maré e o atingimento se recalculam. Na gaveta de um dia, qualquer data tem "Editar" (título, camada, data, período, local, observação), dá para excluir, voltar ao original ou "Adicionar data neste dia". As anotações também podem ser editadas.
+- **Levar as edições para outro computador**: na barra do modo de edição, "Baixar edições" gera um `.json` com edições, anotações e prazos feitos; "Importar edições" carrega esse arquivo em outro navegador. "Desfazer tudo" volta aos dados da planilha.
 - **Atalhos**: setas movem entre dias na grade, PageUp e PageDown trocam o mês, Esc fecha painéis.
 
-Prazos marcados como feitos e anotações ficam salvos **no navegador de cada pessoa**. Eles não são compartilhados entre o time.
+Prazos marcados como feitos, anotações e edições ficam salvos **no navegador de cada pessoa**. Rodar `gerar_dados.py` não apaga as edições: elas continuam aplicadas por cima dos dados novos. Nada disso é compartilhado automaticamente com o time: use "Baixar edições" e "Importar edições".
 
 ## Atualizar os dados
 

@@ -461,8 +461,102 @@ legend { font-size: 13px; font-weight: 700; color: var(--ink-3); padding: 0; mar
   background: var(--ink); color: var(--ground); padding: 12px 18px; border-radius: 999px; font-weight: 600; font-size: 14px;
   transition: opacity .2s, transform .2s var(--ease); pointer-events: none;
 }
+.toast { max-width: calc(100% - 32px); text-align: center; }
 .toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 .foot { padding: 0 var(--pad) 28px; font-size: 12.5px; color: var(--ink-3); }
+
+
+/* ---------- modo de edição ---------- */
+:root { --edit: #B87A00; --edit-tint: rgba(247, 166, 0, .12); }
+:root[data-theme="dark"] { --edit: #F7A600; --edit-tint: rgba(247, 166, 0, .14); }
+
+.btn--edit svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.btn--edit[aria-pressed="true"] { background: var(--sun); border-color: var(--sun); color: #0E2A4D; }
+.btn--edit[aria-pressed="true"]:hover { background: #FFB61F; border-color: #FFB61F; }
+
+.is-editing [data-edit] {
+  cursor: text; border-radius: 4px;
+  text-decoration: underline dashed var(--edit); text-decoration-thickness: 1.5px; text-underline-offset: 4px;
+  transition: background-color .15s, box-shadow .15s;
+}
+.is-editing [data-edit]:hover { background: var(--edit-tint); box-shadow: 0 0 0 4px var(--edit-tint); }
+.is-editing [data-edit]:focus { outline: 2px solid var(--sun); outline-offset: 3px; text-decoration: none; background: var(--field); box-shadow: 0 0 0 3px var(--field); }
+.is-editing [data-edit]:empty::before { content: attr(data-label); color: var(--ink-3); }
+.is-editing [data-edit].is-changed { text-decoration-style: solid; }
+
+/* números do mês */
+.num-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.num-field { display: grid; gap: 4px; font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
+.num-field:first-child { grid-column: 1 / -1; }
+.num-field small { font-weight: 500; }
+.num-field input {
+  width: 100%; min-height: 44px; padding: 0 12px; border-radius: var(--r-s);
+  border: 1.5px dashed var(--edit); background: var(--field); color: var(--ink);
+  font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.num-field:first-child input { font-size: 22px; }
+.num-field input:focus { outline: none; border-style: solid; border-color: var(--sun); box-shadow: 0 0 0 3px var(--edit-tint); }
+.num-field.is-changed input { border-style: solid; }
+.num-form__out { grid-column: 1 / -1; font-size: 13px; color: var(--ink-2); }
+
+/* barra fixa */
+.editbar {
+  position: fixed; left: 50%; bottom: 16px; z-index: 45; transform: translateX(-50%);
+  width: min(1100px, calc(100% - 32px));
+  display: flex; align-items: center; gap: 16px 24px; padding: 12px 14px 12px 20px;
+  background: var(--surface); border: 1.5px solid var(--sun); border-radius: var(--r-l); box-shadow: var(--shadow-pop);
+  animation: editbar-in .25s var(--ease);
+}
+@keyframes editbar-in { from { opacity: 0; transform: translate(-50%, 12px); } }
+.editbar__txt { flex: 1; min-width: 0; }
+.editbar h2 { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+.editbar h2::before { content: ""; width: 8px; height: 8px; border-radius: 99px; background: var(--sun); }
+.editbar p { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+.editbar__acts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.editbar__file { cursor: pointer; }
+.editbar__file:focus-within { outline: 3px solid var(--sun); outline-offset: 2px; }
+.editbar .link-btn { padding: 8px 6px; }
+.link-btn:disabled { color: var(--ink-3); text-decoration: none; cursor: default; }
+.is-editing .foot { padding-bottom: 140px; }
+html:has(body.is-editing) { scroll-padding-bottom: 150px; }
+.is-editing .toast { bottom: 128px; }
+
+/* gaveta: formulário de data e anotações */
+.drawer__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+.ev__badge { justify-self: start; font-size: 12px; font-weight: 700; color: var(--warn-ink); background: var(--warn-bg); padding: 2px 8px; border-radius: 99px; }
+.link-btn--danger { color: var(--c-nacional-ink); }
+.link-btn--danger:hover { color: var(--c-nacional-ink); }
+.ev-form { gap: 12px; border: 1.5px solid var(--sun); background: var(--surface); }
+.f-field { display: grid; gap: 4px; min-width: 0; }
+.f-field label { font-size: 13px; font-weight: 700; color: var(--ink-2); }
+.f-field small { font-weight: 500; color: var(--ink-3); }
+.f-field input, .f-field select, .f-field textarea {
+  width: 100%; min-height: 44px; padding: 8px 12px; border-radius: var(--r-s);
+  border: 1.5px solid var(--line); background: var(--field); color: var(--ink); font-size: 14.5px;
+}
+.f-field textarea { resize: vertical; line-height: 1.45; }
+.f-field input:focus, .f-field select:focus, .f-field textarea:focus { outline: none; border-color: var(--accent-ink); box-shadow: 0 0 0 3px var(--hover); }
+.f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.f-row--place { grid-template-columns: 1fr 72px; }
+.f-error { font-size: 13px; font-weight: 600; color: var(--c-nacional-ink); }
+.f-field [aria-invalid="true"] { border-color: var(--holiday); }
+.f-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.f-actions__end { margin-left: auto; display: flex; gap: 14px; }
+.note-item__acts { flex: none; display: flex; gap: 12px; }
+.note-edit { margin-bottom: 8px; }
+
+@media (max-width: 760px) {
+  .editbar { flex-direction: column; align-items: stretch; bottom: 8px; width: calc(100% - 16px); padding: 12px; gap: 10px; }
+  .editbar p { display: none; }
+  .editbar__acts { justify-content: stretch; }
+  .editbar__acts .btn { flex: 1; }
+  .is-editing .foot { padding-bottom: 200px; }
+  html:has(body.is-editing) { scroll-padding-bottom: 210px; }
+  .is-editing .toast { bottom: 170px; }
+  .f-row { grid-template-columns: 1fr; }
+  .f-row--place { grid-template-columns: 1fr 72px; }
+  .f-actions__end { margin-left: 0; width: 100%; }
+}
 
 
 /* ---------- modo escuro: noite no mar ---------- */
@@ -515,12 +609,14 @@ legend { font-size: 13px; font-weight: 700; color: var(--ink-3); padding: 0; mar
 :root[data-theme="dark"] .theme-btn .i-moon { display: none; }
 
 /* ---------- responsivo ---------- */
-@media (max-width: 1420px) {
-  :root { --side: 300px; }
+@media (max-width: 1560px) {
   .top { grid-template-columns: auto 1fr; }
   .views { justify-self: end; }
   .top__tools { grid-column: 1 / -1; }
   .search { flex: 1; width: auto; }
+}
+@media (max-width: 1420px) {
+  :root { --side: 300px; }
   .ms-name { font-size: 54px; }
   .year { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -595,7 +691,7 @@ legend { font-size: 13px; font-weight: 700; color: var(--ink-3); padding: 0; mar
 }
 
 @media print {
-  .top__tools, .views, .tide, .month-bar .btn, .icon-btn, .foot, .skip { display: none !important; }
+  .top__tools, .views, .tide, .month-bar .btn, .icon-btn, .foot, .skip, .editbar { display: none !important; }
   .top { position: static; border: 0; }
   body { background: #fff; }
   .view--mes { grid-template-columns: 1fr; }
